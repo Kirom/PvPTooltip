@@ -16,7 +16,7 @@
 [![Wago](https://img.shields.io/badge/Wago-Install-blue)](https://addons.wago.io/addons/pvptooltip)
 
 [![World of Warcraft](https://img.shields.io/badge/World%20of%20Warcraft-Midnight-0084ff?logo=battle.net)](https://worldofwarcraft.blizzard.com/)
-[![Game Version](https://img.shields.io/badge/Game%20Version-12.1.5-brightgreen)](https://github.com/Kirom/PvPTooltip)
+[![Game Version](https://img.shields.io/badge/Game%20Version-12.1.7-brightgreen)](https://github.com/Kirom/PvPTooltip)
 [![Issues](https://img.shields.io/github/issues/Kirom/PvPTooltip)](https://github.com/Kirom/PvPTooltip/issues)
 
 [![Discord](https://img.shields.io/badge/Discord-Join%20Community-7289DA?logo=discord)](https://discord.gg/A5N6KEgbCc)
@@ -192,7 +192,7 @@ If you use the Wago App with analytics on, PvP Tooltip reports which tooltip lay
 
 ## Requirements
 
-- **World of Warcraft**: Retail — Midnight (Interface `120105`)
+- **World of Warcraft**: Retail — Midnight (Interface `120107`)
 - **Dependencies**: none (standalone)
 
 ## Project Structure
