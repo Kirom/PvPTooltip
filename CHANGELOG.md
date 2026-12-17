@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [2026.12.17] - 2026-12-17
+
+### Fixed
+- PvP info now appears as soon as you hover a player. Before, it could be missing at first, and on some frames, such as the health bar of your own player frame, it never appeared.
+- Fixed Lua errors and wrongly sized rating bars in the tooltip panel when the game restricts tooltip information ("secret" values).
+
+---
+
+**Support:** [Discord](https://discord.gg/A5N6KEgbCc) · [GitHub Issues](https://github.com/PvPTooltip/PvPTooltip/issues)
+
+Happy PvP hunting! 🗡️⚔️
+
 ## [2026.12.08] - 2026-12-08
 
 ### Changed
