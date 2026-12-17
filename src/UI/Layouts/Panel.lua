@@ -30,23 +30,11 @@ local BODY_FONT = "GameTooltipText"
 
 local panels = {} -- tooltip -> its panel (created on first use, then reused)
 
--- Stretch the panel to the tooltip's text width so its right-aligned columns
--- end where the tooltip's other right-hand texts do. The tooltip can widen
--- after we render (lines added later by other add-ons), hence OnUpdate.
-local function syncWidth(panel)
-    local width = panel:GetParent():GetWidth()
-    if issecretvalue and issecretvalue(width) then
-        return
-    end
-    width = math.max(panel.contentWidth or 0, width - 2 * INSET)
-    if math.abs(panel:GetWidth() - width) > 0.5 then
-        panel:SetWidth(width)
-    end
-end
-
--- Bar fills and best-ticks are fractions of the panel width.
+-- Bar fills and best-ticks are fractions of the panel width. The width is the
+-- one we set, kept in Lua: once anchored to a tooltip holding secret values,
+-- the panel's own GetWidth() returns a secret number.
 local function layoutBars(panel)
-    local width = panel:GetWidth()
+    local width = panel.width or 0
     for i = 1, panel.numRows or 0 do
         local row = panel.rows[i]
         if row.fillFrac > 0 then
@@ -65,6 +53,22 @@ local function layoutBars(panel)
     end
 end
 
+-- Stretch the panel to the tooltip's text width so its right-aligned columns
+-- end where the tooltip's other right-hand texts do. The tooltip can widen
+-- after we render (lines added later by other add-ons), hence OnUpdate.
+local function syncWidth(panel)
+    local width = panel:GetParent():GetWidth()
+    if issecretvalue and issecretvalue(width) then
+        return
+    end
+    width = math.max(panel.contentWidth or 0, width - 2 * INSET)
+    if math.abs((panel.width or 0) - width) > 0.5 then
+        panel.width = width
+        panel:SetWidth(width)
+        layoutBars(panel)
+    end
+end
+
 local function createPanel(tooltip)
     local panel = CreateFrame("Frame", nil, tooltip)
     panel:Hide()
@@ -79,7 +83,6 @@ local function createPanel(tooltip)
     panel.divider:SetHeight(1)
 
     panel:SetScript("OnUpdate", syncWidth)
-    panel:SetScript("OnSizeChanged", layoutBars)
 
     -- Go with the tooltip's content: OnTooltipCleared fires on every rebuild
     -- (incl. Blizzard's periodic unit-tooltip refresh, after which we render
@@ -306,6 +309,7 @@ function Panel.Render(renderer, tooltip, playerData, currentSpec)
     local width = math.ceil(labelColumn + LABEL_GAP + columnsWidth)
     local height = math.ceil(-top + #rows * rowHeight - ROW_GAP)
     panel.contentWidth = width
+    panel.width = width
     panel:SetSize(width, height)
 
     -- Reserve the panel's space with one line, then lay the panel over it.

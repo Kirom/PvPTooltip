@@ -95,7 +95,9 @@ end
 function EventManager:ProcessTooltipUpdate(tooltip, startTime)
     local processingStartTime = startTime or GetTime()
 
-    if not tooltip or not tooltip:IsShown() then
+    -- Don't require tooltip:IsShown(): on a fresh hover Blizzard runs the post-call
+    -- before Show(), and some frames (PlayerFrame's health bar) never refresh after.
+    if not tooltip then
         return
     end
 
